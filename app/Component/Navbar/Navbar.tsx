@@ -9,6 +9,7 @@ export default function Navbar() {
   const underlineRefs = useRef<HTMLSpanElement[]>([]);
 
   useEffect(() => {
+    // Underline animatsiyasi uchun boshlang‘ich holat
     underlineRefs.current.forEach((el) => {
       gsap.set(el, { scaleX: 0, transformOrigin: "left center" });
     });
@@ -73,12 +74,12 @@ export default function Navbar() {
         </Link>
       </div>
 
-      {/* 🔹 Mobil hamburger */}
+      {/* 🔹 Mobil hamburger (doim ustida turadi) */}
       <button
-        className="lg:hidden text-white z-[60]"
+        className="lg:hidden text-white fixed top-5 right-6 z-[10001]"
         onClick={() => setMenuOpen(!menuOpen)}
       >
-        {menuOpen ? <X size={28} /> : <Menu size={28} />}
+        {menuOpen ? <X size={30} /> : <Menu size={30} />}
       </button>
 
       {/* 🔹 Mobil menyu */}
@@ -87,7 +88,7 @@ export default function Navbar() {
           menuOpen
             ? "opacity-100 visible pointer-events-auto"
             : "opacity-0 invisible pointer-events-none"
-        } z-[9998]`}
+        } z-[10000]`}
       >
         {["Services", "Case studies", "About us"].map((item, index) => (
           <Link

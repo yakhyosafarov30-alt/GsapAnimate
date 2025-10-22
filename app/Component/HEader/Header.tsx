@@ -13,18 +13,18 @@ export default function Header() {
     // 🔹 Text animatsiyasi
     gsap.fromTo(
       textRef.current,
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: "power3.out" }
+      { y: 80, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" }
     );
 
     // 🔹 Yashil chiziq animatsiyasi
     gsap.fromTo(
       lineRef.current,
       { scaleX: 0 },
-      { scaleX: 1, duration: 1.2, delay: 0.8, ease: "power3.inOut" }
+      { scaleX: 1, duration: 1, delay: 0.8, ease: "power3.inOut" }
     );
 
-    // 🔹 Arrow bounce animatsiyasi (infinite)
+    // 🔹 Arrow bounce animatsiyasi (cheksiz)
     gsap.to(arrowRef.current, {
       y: 15,
       repeat: -1,
@@ -36,38 +36,38 @@ export default function Header() {
   }, []);
 
   return (
-    <section className="bg-[#0d0d0d] text-white text-center py-32 px-4 overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        {/* Title */}
+    <section className="bg-[#0e0e0e] mt-10 text-white text-center flex flex-col items-center justify-center min-h-screen px-4 overflow-hidden">
+      <div className="max-w-4xl mx-auto">
+        {/* 🔹 Asosiy sarlavha */}
         <h1
           ref={textRef}
-          className="text-[48px] md:text-[72px] font-semibold leading-tight"
+          className="text-[48px] md:text-[82px] font-semibold leading-[1.1] tracking-tight"
         >
           We&apos;re <span className="text-white">OneZero.</span>
           <br />
           We grow your brand <br /> like it&apos;s our own
         </h1>
 
-        {/* Green underline */}
+        {/* 🔹 Yashil chiziq */}
         <div
           ref={lineRef}
-          className="mt-6 h-[4px] bg-lime-400 w-full origin-left scale-x-0"
+          className="mt-8 h-[4px] bg-[#b6ff3c] w-full max-w-[480px] mx-auto origin-left scale-x-0"
         ></div>
 
-        {/* Tagline */}
-        <p className="mt-8 text-gray-400 text-lg max-w-2xl mx-auto">
+        {/* 🔹 Pastdagi matn (description) */}
+        <p className="mt-10 text-gray-400 text-lg max-w-2xl mx-auto">
           Guaranteed results for e-commerce businesses built on proven
           strategies, personal approach, and commitment to growth.
         </p>
 
-        {/* Button */}
-        <button className="mt-10 border border-gray-300 text-white px-8 py-3 rounded-full hover:bg-lime-400 hover:text-black transition">
+        {/* 🔹 Tugma */}
+        <button className="mt-12 border border-gray-400 text-white px-10 py-3 rounded-full hover:bg-[#b6ff3c] hover:text-black transition duration-300">
           About us
         </button>
 
-        {/* Down arrow */}
+        {/* 🔹 Pastga yo‘nalish belgisi */}
         <div ref={arrowRef} className="mt-20 flex justify-center">
-          <ChevronDown size={40} className="text-gray-300" />
+          <ChevronDown size={42} className="text-gray-300" />
         </div>
       </div>
     </section>
